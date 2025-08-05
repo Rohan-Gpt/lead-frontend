@@ -24,10 +24,61 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-50`}>        
+        <div className="min-h-screen flex">
+          <aside className="hidden md:block w-64 border-r border-gray-200 bg-white sticky top-0 h-screen">
+            <div className="p-6">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center">
+                  <span className="text-white font-bold text-sm">P</span>
+                </div>
+                <span className="font-semibold text-lg">Peerlist</span>
+              </div>
+              <nav className="space-y-2">
+                <a href="#" className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg">Scroll</a>
+                <a href="#" className="flex items-center gap-3 px-3 py-2 text-gray-900 font-medium bg-gray-100 rounded-lg">Launchpad</a>
+                <a href="#" className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg">Articles</a>
+                <a href="#" className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg">Jobs</a>
+                <a href="#" className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg">Search</a>
+                <a href="#" className="flex items-center gap-3 px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-lg">Blog</a>
+              </nav>
+            </div>
+            <div className="absolute bottom-0 left-0 w-64 p-6 border-t border-gray-200 bg-white">
+              <div className="flex items-center gap-2 text-sm text-gray-500 mb-2">
+                <a href="#" className="hover:text-gray-700">Blog</a>
+                <span>•</span>
+                <a href="#" className="hover:text-gray-700">Tools</a>
+                <span>•</span>
+                <a href="#" className="hover:text-gray-700">Store</a>
+              </div>
+              <div className="flex items-center gap-2 text-sm text-gray-500 mb-2">
+                <a href="#" className="hover:text-gray-700">Support</a>
+                <span>•</span>
+                <a href="#" className="hover:text-gray-700">Help</a>
+                <span>•</span>
+                <a href="#" className="hover:text-gray-700">Legal</a>
+              </div>
+              <p className="text-xs text-gray-400">© 2025 Peerlist, Inc.</p>
+            </div>
+          </aside>
+
+          <div className="flex-1 min-w-0 flex flex-col">
+            <header className="sticky top-0 z-20 bg-white border-b border-gray-200">
+              <div className="px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <span className="font-medium">Builder Leaderboard</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <button className="px-3 py-1.5 text-sm rounded-md bg-gray-800 text-white">Log In</button>
+                  <button className="px-3 py-1.5 text-sm rounded-md bg-green-600 text-white">Create Profile</button>
+                </div>
+              </div>
+            </header>
+            <main className="flex-1 overflow-y-auto">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">{children}</div>
+            </main>
+          </div>
+        </div>
       </body>
     </html>
   );
